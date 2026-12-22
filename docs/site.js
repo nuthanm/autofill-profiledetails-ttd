@@ -1,67 +1,78 @@
 import { TEXT } from './i18n.js';
 
-// --- Screens circle the tower clockwise, as devotees do in pradakshina. ---
-const orbit = document.querySelector('#orbit');
-const cards = [...orbit.querySelectorAll('.card')];
-const path = orbit.querySelector('.path');
+// --- Screens move round a ring, stopping at each one long enough to read it. ---
+const ring = document.querySelector('#ring');
+const screens = [...ring.querySelectorAll('.screen')];
+const floors = [...ring.querySelectorAll('.floor')];
 const caption = document.querySelector('#caption');
 const pauseButton = document.querySelector('#pause');
-const TURN = Math.PI * 2, FRONT = Math.PI / 2, SECONDS_PER_ROUND = 32;
-let angle = FRONT, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-let hovering = false, visible = true, target = null, last = 0;
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const TURN = Math.PI * 2, STEP = TURN / screens.length, STOP_MS = 2600, MOVE_MS = 1000;
+let current = 0, position = 0, playing = !still.matches, hovering = false, visible = true, timer, frame;
+
+const dots = screens.map((s, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.setAttribute('aria-label', s.dataset.text);
+  b.onclick = () => { setPlaying(false); go(i); };
+  document.querySelector('#dots').append(b);
+  return b;
+});
 
 function place() {
-  const rx = orbit.clientWidth * 0.36, ry = orbit.clientHeight * 0.24;
-  path.style.width = `${rx * 2}px`;
-  path.style.height = `${ry * 2}px`;
-  let front = cards[0], best = -2;
-  cards.forEach((card, i) => {
-    const a = angle + (i * TURN) / cards.length;
-    const depth = Math.sin(a); // 1 is nearest to the viewer, -1 is behind the tower
-    card.style.transform = `translate(${Math.cos(a) * rx}px, ${depth * ry}px) scale(${0.8 + depth * 0.25})`;
-    card.style.zIndex = Math.round(50 + depth * 40) + (depth > 0 ? 1 : -1);
-    if (depth > best) { best = depth; front = card; }
+  const rx = Math.min(ring.clientWidth * 0.36, 230);
+  floors.forEach((f, i) => { f.style.width = `${rx * (2.5 + i * 0.35)}px`; f.style.height = `${rx * (0.8 + i * 0.14)}px`; });
+  screens.forEach((s, i) => {
+    const a = Math.PI / 2 + (i - position) * STEP;
+    const depth = Math.sin(a); // 1 is in front, -1 is at the back
+    s.style.transform = `translate(${Math.cos(a) * rx}px, ${depth * 22}px) scale(${0.76 + depth * 0.24})`;
+    s.style.zIndex = Math.round(50 + depth * 40);
+    s.style.setProperty('--fade', (0.6 * (1 - depth) / 2).toFixed(3));
   });
-  if (caption.textContent !== front.dataset.text) caption.textContent = front.dataset.text;
 }
 
-function tick(now) {
-  const dt = Math.min(now - last, 60) / 1000;
-  last = now;
-  if (target !== null) {
-    const gap = target - angle;
-    angle = Math.abs(gap) < 0.002 ? target : angle + gap * Math.min(1, dt * 6);
-    if (angle === target) target = null;
+function go(index) {
+  clearTimeout(timer);
+  cancelAnimationFrame(frame);
+  current = index;
+  caption.textContent = screens[index].dataset.text;
+  dots.forEach((d, i) => d.setAttribute('aria-current', i === index));
+  // Take the shorter way round.
+  const n = screens.length, from = position;
+  const gap = ((((index - from) % n) + n + n / 2) % n) - n / 2;
+  const start = performance.now();
+  const move = (now) => {
+    const p = still.matches ? 1 : Math.min(1, Math.max(0, now - start) / MOVE_MS);
+    position = from + gap * (p < 0.5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2);
     place();
-  } else if (playing && !hovering && visible) {
-    angle = (angle + (dt * TURN) / SECONDS_PER_ROUND) % TURN;
-    place();
-  }
-  requestAnimationFrame(tick);
+    if (p < 1) frame = requestAnimationFrame(move); else { position = index; wait(); }
+  };
+  frame = requestAnimationFrame(move);
+}
+
+function wait() {
+  clearTimeout(timer);
+  timer = setTimeout(() => { if (playing && !hovering && visible) go((current + 1) % screens.length); else if (playing) wait(); }, STOP_MS);
 }
 
 function setPlaying(on) {
   playing = on;
-  pauseButton.textContent = on ? 'Pause' : 'Play';
+  pauseButton.setAttribute('aria-label', on ? 'Pause the screens' : 'Play the screens');
+  pauseButton.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${on ? 'M7 5h4v14H7zM13 5h4v14h-4z' : 'M8 5l11 7-11 7z'}"/></svg>`;
+  if (on) wait(); else clearTimeout(timer);
 }
 
-cards.forEach((card, i) => {
-  card.onclick = () => {
-    const now = angle + (i * TURN) / cards.length;
-    const gap = ((((FRONT - now) % TURN) + TURN + Math.PI) % TURN) - Math.PI;
-    setPlaying(false);
-    target = angle + gap;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { angle = target; target = null; place(); }
-  };
-  card.onpointerenter = (e) => { hovering = e.pointerType === 'mouse'; };
-  card.onpointerleave = () => { hovering = false; };
+screens.forEach((s, i) => {
+  s.onclick = () => { setPlaying(false); go(i); };
+  s.onpointerenter = (e) => { hovering = e.pointerType === 'mouse'; };
+  s.onpointerleave = () => { hovering = false; };
 });
-pauseButton.onclick = () => { target = null; setPlaying(!playing); };
-new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(orbit);
+pauseButton.onclick = () => setPlaying(!playing);
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(ring);
 addEventListener('resize', place);
+dots[0].setAttribute('aria-current', true);
 setPlaying(playing);
 place();
-requestAnimationFrame(tick);
 
 // --- Demo: a sample form filled by the extension's own fill.js. ---
 // The ID numbers are UIDAI's published test numbers, not real people's.
@@ -75,7 +86,7 @@ const FAMILY = [
 const form = document.querySelector('#family');
 const rows = document.querySelector('#rows');
 document.querySelector('#people').innerHTML = FAMILY.map((p, i) => `<label><input type="checkbox" value="${i}" ${i < 3 ? 'checked' : ''}>
-  <span><b>${p.name}</b><small>${p.age} years, Aadhaar ••${p.idNumber.slice(-4)}</small></span></label>`).join('');
+  <span class="avatar" aria-hidden="true">${p.name.split(' ').map((w) => w[0]).join('')}</span><span><b>${p.name}</b><small>${p.age} years, Aadhaar ••${p.idNumber.slice(-4)}</small></span></label>`).join('');
 
 const going = () => [...form.querySelectorAll(':checked')].map((c) => FAMILY[c.value]);
 

@@ -8,15 +8,15 @@ const text = (label, name, extra = '') => `<div class="field"><label>${label}</l
 function draw(lang, count = 2) {
   const t = TEXT[lang];
   document.documentElement.lang = lang;
-  document.body.innerHTML = `<header><h1>${t.title}</h1></header>
+  document.body.innerHTML = `<header><img src="icons/128.png" alt=""><h1>${t.title}</h1></header><main>
     <h2>${t.wTitle}</h2><ol class="steps"><li>${t.w1}</li><li>${t.w2}</li><li>${t.w3}</li></ol>
     <p class="help">${t.privacy}</p><p class="help">${t.wUnofficial}</p>
-    <section><h2>${t.wForm}</h2><p>${t.wFormHelp}</p>
+    <section><h2>${t.wForm}</h2><p class="help">${t.wFormHelp}</p>
     <p><label>${t.wCount} <select class="lang" id="count"></select></label></p>
     ${Array.from({ length: count }, (_, i) => i + 1).map((n) => `<div class="row"><h3>${t.wPerson} ${n}</h3>${text('Name', 'fname')}${text('Age', 'age')}
       ${dropdown('Gender', 'gender', ['Male', 'Female', 'Transgender'])}${dropdown('Photo ID Proof', 'photoIdType', ['Aadhaar Card', 'Passport'])}
       ${text('Photo ID Number', 'idProofNumber', 'disabled')}</div>`).join('')}
-    <div class="row">${text('Email', 'email')}${text('City', 'city')}${text('State', 'state')}${text('Country', 'country')}${text('Pincode', 'pincode')}</div></section>`;
+    <div class="row">${text('Email', 'email')}${text('City', 'city')}${text('State', 'state')}${text('Country', 'country')}${text('Pincode', 'pincode')}</div></section></main>`;
   const picker = document.querySelector('#count');
   for (let n = 1; n <= 10; n++) picker.add(new Option(n, n, false, n === count));
   picker.onchange = () => draw(lang, +picker.value);

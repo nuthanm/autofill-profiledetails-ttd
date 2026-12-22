@@ -151,16 +151,30 @@ globalThis.darshanFill = async function (people, contact, t) {
     for (const x of ['keydown', 'keypress', 'keyup']) host.addEventListener(x, (e) => e.stopPropagation());
     const root = host.attachShadow({ mode: 'open' });
     root.innerHTML = `<style>
-      div{position:fixed;z-index:2147483647;left:50%;bottom:24px;transform:translateX(-50%);width:min(560px,calc(100vw - 32px));box-sizing:border-box;
-        background:#fff;color:#2a1a14;border:3px solid;border-radius:14px;padding:18px 20px;font:600 19px/1.45 system-ui,"Nirmala UI",sans-serif;box-shadow:0 8px 30px #0004}
-      p{margin:0 0 10px}button{font:inherit;padding:8px 22px;border:2px solid #7a1420;border-radius:10px;background:#fff;color:#7a1420;cursor:pointer}
-    </style><div role="status"></div>`;
-    const box = root.querySelector('div');
-    box.style.borderColor = tone === 'warn' ? '#c65500' : '#7a1420';
+      *{box-sizing:border-box}
+      .card{position:fixed;z-index:2147483647;top:16px;right:16px;width:min(360px,calc(100vw - 32px));display:flex;gap:12px;align-items:flex-start;padding:14px 8px 14px 14px;
+        background:#fff;color:#1d171a;border:1px solid #e6e1e3;border-radius:14px;font:400 15px/1.45 "Segoe UI",system-ui,"Nirmala UI",sans-serif;box-shadow:0 12px 36px #1d171a33;animation:in .25s ease-out}
+      .mark{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;background:#0f7a56}
+      .warn .mark{background:#c65500}
+      .wait .mark{background:none;border:3px solid #ecdfe2;border-top-color:#8c1529;animation:spin .8s linear infinite}
+      svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+      .text{flex:1;min-width:0;padding-top:5px;overflow-wrap:anywhere}
+      p{margin:0}p:first-child{font-weight:600}p+p{margin-top:6px}
+      button{width:36px;height:36px;flex:none;display:grid;place-items:center;border:0;border-radius:9px;background:none;color:#665c61;cursor:pointer}
+      button:hover{background:#f4f1f2}button:focus-visible{outline:2px solid #1a66d6}
+      @keyframes in{from{opacity:0;transform:translateX(24px)}}@keyframes spin{to{transform:rotate(1turn)}}
+      @media (prefers-reduced-motion:reduce){.card{animation:none}.wait .mark{animation-duration:3s}}
+    </style><div class="card ${tone}" role="status"><span class="mark">${tone === 'wait' ? '' : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${tone === 'warn' ? 'M12 6v7M12 17.500v.1' : 'M5 12.500l4.500 4.500L19 7.500'}"/></svg>`}</span><div class="text"></div></div>`;
+    const box = root.querySelector('.text');
     for (const l of lines) box.append(Object.assign(document.createElement('p'), { textContent: l }));
-    const b = Object.assign(document.createElement('button'), { textContent: t.close });
-    b.onclick = () => host.remove();
-    if (tone !== 'wait') box.append(b);
+    if (tone !== 'wait') {
+      const b = document.createElement('button');
+      b.title = t.close;
+      b.setAttribute('aria-label', t.close);
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+      b.onclick = () => host.remove();
+      box.after(b);
+    }
     document.body.append(host);
   }
 

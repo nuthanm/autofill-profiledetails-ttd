@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://nuthanm.github.io/autofill-profiledetails-ttd/"><img src="docs/img/hero.png" alt="TTD Pilgrim Details Autofill: save your family once, fill the TTD form in one click" width="100%"></a>
+  <a href="https://nuthanm.github.io/autofill-profiledetails-ttd/"><img src="docs/img/hero.png" alt="TTD Pilgrim Details Autofill: fill the TTD pilgrim form in one click" width="100%"></a>
 </p>
 
 # TTD Pilgrim Details Autofill (Unofficial)
@@ -29,6 +29,7 @@ A free Chrome extension that saves your family's details once and fills the TTD 
 - **A different group each time.** Save everyone once, then tick only those travelling.
 - **Early error checks.** Mistyped Aadhaar numbers are caught when you add a person.
 - **Checked after filling.** Boxes that could not be filled are outlined in orange.
+- **A quiet confirmation** in the top corner, clear of most of the form.
 - **Practice form** to try everything safely before booking day.
 - **Three languages:** English, తెలుగు and हिन्दी.
 
@@ -36,7 +37,7 @@ A free Chrome extension that saves your family's details once and fills the TTD 
 
 | Add a person | Choose who is going | Form filled |
 |:---:|:---:|:---:|
-| <img src="docs/img/add.png" alt="Add a person" width="250"> | <img src="docs/img/home-en.png" alt="Choose who is going" width="250"> | <img src="docs/img/filled-crop.png" alt="Filled practice form" width="330"> |
+| <img src="docs/img/add.png" alt="Add a person" width="250"> | <img src="docs/img/home-en.png" alt="Choose who is going" width="250"> | <img src="docs/img/filled.png" alt="Filled practice form" width="250"> |
 
 The people shown are made up, and the ID numbers are UIDAI's published test numbers.
 
@@ -62,6 +63,7 @@ TTD decides how many people one booking allows. If the form has fewer places tha
 
 - There is no server, account, advertising or tracking in the extension.
 - Details are saved in your Chrome profile and are **not encrypted**. Do not use it on a shared computer.
+- Read the full [privacy policy](https://nuthanm.github.io/autofill-profiledetails-ttd/privacy.html).
 - Removing the extension deletes the saved details. There is no backup.
 
 | Permission | Why it is needed |

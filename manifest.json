@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "TTD Pilgrim Details Autofill (Unofficial)",
   "short_name": "TTD Autofill",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Save your family's details once and fill the TTD pilgrim form in one click. Stays on your computer. Not affiliated with TTD.",
   "minimum_chrome_version": "111",
   "permissions": ["storage", "activeTab", "scripting"],
