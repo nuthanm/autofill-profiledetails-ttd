@@ -6,7 +6,7 @@
 
 A free Chrome extension that saves your family's details once and fills the TTD pilgrim form in one click. Works in English, Telugu and Hindi.
 
-**[Website and live demo](https://nuthanm.github.io/autofill-profiledetails-ttd/)** · **[Download the preview](https://nuthanm.github.io/autofill-profiledetails-ttd/download/ttd-pilgrim-details-autofill.zip)** · **[Report a problem](https://github.com/nuthanm/autofill-profiledetails-ttd/issues)**
+**[Website and live demo](https://nuthanm.github.io/autofill-profiledetails-ttd/)** · **[Download the preview](https://github.com/nuthanm/autofill-profiledetails-ttd/raw/main/docs/download/ttd-pilgrim-details-autofill.zip)** · **[Report a problem](https://github.com/nuthanm/autofill-profiledetails-ttd/issues)**
 
 > **Status: preview.** The extension is still being tested. It will be published free on the Chrome Web Store once testing is complete.
 >
@@ -45,7 +45,7 @@ The people shown are made up, and the ID numbers are UIDAI's published test numb
 
 You need Chrome 111 or later on a computer.
 
-1. [Download the zip](https://nuthanm.github.io/autofill-profiledetails-ttd/download/ttd-pilgrim-details-autofill.zip) and unzip it into a permanent folder, such as Documents. If you move or delete the folder later, the extension stops working.
+1. [Download the zip](https://github.com/nuthanm/autofill-profiledetails-ttd/raw/main/docs/download/ttd-pilgrim-details-autofill.zip) and unzip it into a permanent folder, such as Documents. If you move or delete the folder later, the extension stops working.
 2. In Chrome, open `chrome://extensions`.
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and choose the folder.
@@ -63,7 +63,7 @@ TTD decides how many people one booking allows. If the form has fewer places tha
 
 - There is no server, account, advertising or tracking in the extension.
 - Details are saved in your Chrome profile and are **not encrypted**. Do not use it on a shared computer.
-- Read the full [privacy policy](https://nuthanm.github.io/autofill-profiledetails-ttd/privacy.html).
+- Read the full [privacy policy](docs/privacy.html).
 - Removing the extension deletes the saved details. There is no backup.
 
 | Permission | Why it is needed |
