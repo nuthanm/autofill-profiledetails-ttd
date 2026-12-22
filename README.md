@@ -9,6 +9,7 @@
 Save your family's details once. On booking day, tick who is going and the extension types the rest.<br>
 Your details stay in your browser, and you always press Continue yourself.
 
+[![CI](https://github.com/nuthanm/autofill-profiledetails-ttd/actions/workflows/ci.yml/badge.svg)](https://github.com/nuthanm/autofill-profiledetails-ttd/actions/workflows/ci.yml)
 [![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)](manifest.json)
 [![Status: preview](https://img.shields.io/badge/status-preview-f5b921)](#-roadmap)
 [![Data: local only](https://img.shields.io/badge/data-local%20only-success)](PRIVACY.md)
@@ -148,13 +149,29 @@ The extension asks for no standing access to any website.
 
 ## 🛠 Development
 
-The extension is plain JavaScript, HTML and CSS. It has no dependencies and no build step: load this folder with **Load unpacked** to run it.
+The extension is plain JavaScript, HTML and CSS. It has no runtime dependencies and no build step: load this folder with **Load unpacked** to run it.
 
-After changing the extension, rebuild the download and the website's copies of shared files (needs Python 3):
+**Requirements:** Node.js 22+ and Google Chrome for the tests, and Python 3 for packaging.
+
+```bash
+npm install
+```
+
+```bash
+npm test
+```
 
 ```bash
 python tools/build.py
 ```
+
+| Command | What it does |
+|---|---|
+| `npm test` | Installs the real extension in a temporary Chrome profile and uses it, runs the form filler against several kinds of form, and checks validation, translations and permissions |
+| `python tools/build.py` | Rebuilds the zip and the website's copies of shared files |
+| `python tools/build.py --check` | Confirms those files are up to date |
+
+GitHub runs the tests and the file check on every push to `main` and every pull request. The tests use sample forms, not the live TTD website.
 
 ### Project structure
 
@@ -171,7 +188,9 @@ autofill-profiledetails-ttd/
 ├── icons/
 ├── docs/                    ← website and downloadable zip
 ├── index.html               ← sends visitors to docs/
-└── tools/build.py           ← builds the zip, syncs shared files
+├── tests/                   ← automated tests, run in real Chrome
+├── tools/build.py           ← builds the zip, syncs shared files
+└── .github/workflows/ci.yml ← runs the tests on GitHub
 ```
 
 ## 🗺 Roadmap
@@ -179,6 +198,7 @@ autofill-profiledetails-ttd/
 - [x] One-click filling with read-back checks
 - [x] English, Telugu and Hindi
 - [x] Practice form and live website demo
+- [x] Automated tests in real Chrome
 - [ ] Testing on the live TTD booking pages
 - [ ] Free release on the Chrome Web Store
 
@@ -187,8 +207,8 @@ autofill-profiledetails-ttd/
 Issues and pull requests are welcome.
 
 1. Fork the repository and create a branch from `main`.
-2. Make your change and try it on the practice form in Chrome.
-3. Run `python tools/build.py` if you changed the extension.
+2. Make your change, and add or update tests in `tests/`.
+3. Run `npm test`, and `python tools/build.py` if you changed the extension.
 4. Open a pull request describing the change and how you tested it.
 
 > [!CAUTION]
