@@ -1,0 +1,122 @@
+export const LANGS = { en: 'English', te: 'తెలుగు', hi: 'हिन्दी' };
+
+export const TEXT = {
+  en: {
+    title: 'TTD Pilgrim Details Autofill', who: 'Who is going?', whoHelp: 'Tick only those going, up to 10.',
+    empty: 'Add your family once. Next time, one click fills the form.',
+    add: '+ Add a person', edit: 'Edit', years: 'years',
+    fill: 'Fill the form', open: 'Open TTD website', practice: 'Practise first',
+    onSite: 'Open the pilgrim details page, then press the button.',
+    offSite: 'Log in on the TTD website and choose your slot. Then open this helper again.',
+    tickOne: 'Tick at least one person.', tooMany: 'Only 10 people can be ticked at a time.',
+    addTitle: 'Add a person', editTitle: 'Edit person',
+    name: 'Full name', nameHelp: 'In English letters, exactly as on the ID card.',
+    age: 'Age', gender: 'Gender', male: 'Male', female: 'Female', other: 'Transgender',
+    idType: 'ID card', aadhaar: 'Aadhaar', passport: 'Passport',
+    aadhaarNo: 'Aadhaar number', passportNo: 'Passport number',
+    save: 'Save', cancel: 'Go back', remove: 'Remove this person', removeSure: 'Press again to remove',
+    contact: 'Contact details (optional)', contactHelp: 'Filled only if the form asks for them.',
+    email: 'Email', city: 'City', state: 'State', country: 'Country', pincode: 'PIN code', gothram: 'Gothram',
+    errName: 'Use English letters only.', errAge: 'Enter an age from 1 to 120.', errGender: 'Choose one.',
+    errAadhaar: 'This number is not right. Please check all 12 digits.', errPassport: 'Please check the passport number.',
+    privacy: 'Saved only on this computer. Do not use on a shared computer.',
+    eraseAll: 'Erase everything', eraseSure: 'Press again to erase everything',
+    failed: 'Could not fill this page. Reload it and try again.',
+    bWorking: 'Filling the form. Please wait…',
+    bDone: 'Filled {n}. Please check every detail, then press Continue yourself.',
+    bMissed: 'Please fill the boxes marked in orange yourself.',
+    bRoom: 'This form has space for only {n}. Not filled: {names}.',
+    bFew: 'This form asks for {n} people, but you ticked {m}. Please check the other rows.',
+    bNoForm: 'No pilgrim form found here. Open the page that asks for names and ages, then try again.',
+    close: 'Close',
+    wTitle: 'Welcome! Three easy steps', w1: 'Click the puzzle icon at the top right of Chrome, then the pin beside TTD Pilgrim Details Autofill.',
+    w2: 'Click the TTD Pilgrim Details Autofill icon and add your family.',
+    w3: 'Come back to this page and press “Fill the form” to practise.',
+    wForm: 'Practice form', wFormHelp: 'This is only for practice. Nothing is booked or sent.',
+    wCount: 'How many are going?', wPerson: 'Pilgrim', wChoose: 'Choose', wUnofficial: 'This is an unofficial helper. It is not connected with TTD. It never books, pays or presses Continue for you.',
+  },
+  te: {
+    title: 'TTD యాత్రికుల వివరాల ఆటోఫిల్', who: 'ఎవరు వెళ్తున్నారు?', whoHelp: 'వెళ్లేవారిని మాత్రమే ఎంచుకోండి (10 మంది వరకు).',
+    empty: 'మీ కుటుంబ వివరాలను ఒక్కసారి చేర్చండి. తర్వాత ఒక్క క్లిక్‌తో ఫారం నిండుతుంది.',
+    add: '+ వ్యక్తిని చేర్చండి', edit: 'మార్చండి', years: 'సంవత్సరాలు',
+    fill: 'ఫారం నింపండి', open: 'TTD వెబ్‌సైట్ తెరవండి', practice: 'ముందు సాధన చేయండి',
+    onSite: 'యాత్రికుల వివరాల పేజీ తెరిచి, బటన్ నొక్కండి.',
+    offSite: 'TTD వెబ్‌సైట్‌లో లాగిన్ అయి స్లాట్ ఎంచుకోండి. తర్వాత దీన్ని మళ్లీ తెరవండి.',
+    tickOne: 'కనీసం ఒకరిని ఎంచుకోండి.', tooMany: 'ఒకేసారి 10 మందిని మాత్రమే ఎంచుకోవచ్చు.',
+    addTitle: 'వ్యక్తిని చేర్చండి', editTitle: 'వివరాలు మార్చండి',
+    name: 'పూర్తి పేరు', nameHelp: 'గుర్తింపు కార్డులో ఉన్నట్లే, ఇంగ్లీష్ అక్షరాల్లో.',
+    age: 'వయస్సు', gender: 'లింగం', male: 'పురుషుడు', female: 'స్త్రీ', other: 'ట్రాన్స్‌జెండర్',
+    idType: 'గుర్తింపు కార్డు', aadhaar: 'ఆధార్', passport: 'పాస్‌పోర్ట్',
+    aadhaarNo: 'ఆధార్ నంబర్', passportNo: 'పాస్‌పోర్ట్ నంబర్',
+    save: 'సేవ్ చేయండి', cancel: 'వెనక్కి', remove: 'ఈ వ్యక్తిని తొలగించండి', removeSure: 'తొలగించడానికి మళ్లీ నొక్కండి',
+    contact: 'సంప్రదింపు వివరాలు (ఐచ్ఛికం)', contactHelp: 'ఫారం అడిగితేనే నింపబడతాయి.',
+    email: 'ఈమెయిల్', city: 'నగరం', state: 'రాష్ట్రం', country: 'దేశం', pincode: 'పిన్ కోడ్', gothram: 'గోత్రం',
+    errName: 'ఇంగ్లీష్ అక్షరాలు మాత్రమే వాడండి.', errAge: '1 నుండి 120 మధ్య వయస్సు ఇవ్వండి.', errGender: 'ఒకటి ఎంచుకోండి.',
+    errAadhaar: 'ఈ నంబర్ సరిగ్గా లేదు. 12 అంకెలు సరిచూడండి.', errPassport: 'పాస్‌పోర్ట్ నంబర్ సరిచూడండి.',
+    privacy: 'ఈ కంప్యూటర్‌లో మాత్రమే సేవ్ అవుతుంది. ఇతరులు వాడే కంప్యూటర్‌లో వాడకండి.',
+    eraseAll: 'అన్నీ తొలగించండి', eraseSure: 'అన్నీ తొలగించడానికి మళ్లీ నొక్కండి',
+    failed: 'ఈ పేజీని నింపలేకపోయాం. పేజీని రీలోడ్ చేసి మళ్లీ ప్రయత్నించండి.',
+    bWorking: 'ఫారం నింపుతోంది. దయచేసి వేచి ఉండండి…',
+    bDone: '{n} మంది వివరాలు నింపాం. అన్నీ సరిచూసి, మీరే Continue నొక్కండి.',
+    bMissed: 'నారింజ రంగులో ఉన్న బాక్సులను మీరే నింపండి.',
+    bRoom: 'ఈ ఫారంలో {n} మందికే చోటు ఉంది. నింపనివి: {names}.',
+    bFew: 'ఈ ఫారం {n} మంది వివరాలు అడుగుతోంది, మీరు {m} మందిని ఎంచుకున్నారు. మిగతా వరుసలు సరిచూడండి.',
+    bNoForm: 'ఇక్కడ యాత్రికుల ఫారం లేదు. పేర్లు, వయస్సు అడిగే పేజీ తెరిచి మళ్లీ ప్రయత్నించండి.',
+    close: 'మూసివేయండి',
+    wTitle: 'స్వాగతం! మూడు సులభమైన దశలు', w1: 'Chrome పైన కుడివైపు ఉన్న పజిల్ గుర్తును నొక్కి, TTD Pilgrim Details Autofill పక్కన ఉన్న పిన్ నొక్కండి.',
+    w2: 'TTD Pilgrim Details Autofill గుర్తును నొక్కి మీ కుటుంబాన్ని చేర్చండి.',
+    w3: 'ఈ పేజీకి తిరిగి వచ్చి “ఫారం నింపండి” నొక్కి సాధన చేయండి.',
+    wForm: 'సాధన ఫారం', wFormHelp: 'ఇది సాధన కోసం మాత్రమే. ఏదీ బుక్ కాదు, ఎక్కడికీ పంపబడదు.',
+    wCount: 'ఎంత మంది వెళ్తున్నారు?', wPerson: 'యాత్రికుడు', wChoose: 'ఎంచుకోండి', wUnofficial: 'ఇది అనధికారిక సహాయకం. TTDకి సంబంధం లేదు. ఇది బుక్ చేయదు, చెల్లించదు, Continue నొక్కదు.',
+  },
+  hi: {
+    title: 'TTD यात्री विवरण ऑटोफ़िल', who: 'कौन जा रहा है?', whoHelp: 'केवल जाने वालों को चुनें (10 लोगों तक)।',
+    empty: 'परिवार की जानकारी एक बार जोड़ें। अगली बार एक क्लिक में फ़ॉर्म भर जाएगा।',
+    add: '+ व्यक्ति जोड़ें', edit: 'बदलें', years: 'वर्ष',
+    fill: 'फ़ॉर्म भरें', open: 'TTD वेबसाइट खोलें', practice: 'पहले अभ्यास करें',
+    onSite: 'यात्री विवरण वाला पेज खोलें, फिर बटन दबाएँ।',
+    offSite: 'TTD वेबसाइट पर लॉगिन करके स्लॉट चुनें। फिर इसे दोबारा खोलें।',
+    tickOne: 'कम से कम एक व्यक्ति चुनें।', tooMany: 'एक बार में केवल 10 लोग चुने जा सकते हैं।',
+    addTitle: 'व्यक्ति जोड़ें', editTitle: 'जानकारी बदलें',
+    name: 'पूरा नाम', nameHelp: 'अंग्रेज़ी अक्षरों में, ठीक पहचान पत्र जैसा।',
+    age: 'उम्र', gender: 'लिंग', male: 'पुरुष', female: 'महिला', other: 'ट्रांसजेंडर',
+    idType: 'पहचान पत्र', aadhaar: 'आधार', passport: 'पासपोर्ट',
+    aadhaarNo: 'आधार नंबर', passportNo: 'पासपोर्ट नंबर',
+    save: 'सेव करें', cancel: 'वापस जाएँ', remove: 'इस व्यक्ति को हटाएँ', removeSure: 'हटाने के लिए फिर दबाएँ',
+    contact: 'संपर्क जानकारी (वैकल्पिक)', contactHelp: 'फ़ॉर्म में पूछे जाने पर ही भरी जाएगी।',
+    email: 'ईमेल', city: 'शहर', state: 'राज्य', country: 'देश', pincode: 'पिन कोड', gothram: 'गोत्र',
+    errName: 'केवल अंग्रेज़ी अक्षर लिखें।', errAge: '1 से 120 के बीच उम्र लिखें।', errGender: 'एक चुनें।',
+    errAadhaar: 'यह नंबर सही नहीं है। सभी 12 अंक जाँचें।', errPassport: 'पासपोर्ट नंबर जाँचें।',
+    privacy: 'केवल इसी कंप्यूटर में सेव होता है। साझा कंप्यूटर पर इस्तेमाल न करें।',
+    eraseAll: 'सब कुछ मिटाएँ', eraseSure: 'सब मिटाने के लिए फिर दबाएँ',
+    failed: 'यह पेज नहीं भर सका। पेज रीलोड करके फिर कोशिश करें।',
+    bWorking: 'फ़ॉर्म भरा जा रहा है। कृपया रुकें…',
+    bDone: '{n} लोगों की जानकारी भरी गई। सब कुछ जाँचें, फिर Continue खुद दबाएँ।',
+    bMissed: 'नारंगी निशान वाले खाने खुद भरें।',
+    bRoom: 'इस फ़ॉर्म में केवल {n} लोगों की जगह है। नहीं भरे गए: {names}।',
+    bFew: 'यह फ़ॉर्म {n} लोगों की जानकारी माँगता है, आपने {m} चुने हैं। बाकी पंक्तियाँ जाँचें।',
+    bNoForm: 'यहाँ यात्री फ़ॉर्म नहीं मिला। नाम और उम्र पूछने वाला पेज खोलकर फिर कोशिश करें।',
+    close: 'बंद करें',
+    wTitle: 'स्वागत है! तीन आसान कदम', w1: 'Chrome में ऊपर दाईं ओर पज़ल आइकन दबाएँ, फिर TTD Pilgrim Details Autofill के पास पिन दबाएँ।',
+    w2: 'TTD Pilgrim Details Autofill आइकन दबाकर अपना परिवार जोड़ें।',
+    w3: 'इस पेज पर लौटें और अभ्यास के लिए “फ़ॉर्म भरें” दबाएँ।',
+    wForm: 'अभ्यास फ़ॉर्म', wFormHelp: 'यह केवल अभ्यास के लिए है। कुछ भी बुक नहीं होता और कहीं नहीं भेजा जाता।',
+    wCount: 'कितने लोग जा रहे हैं?', wPerson: 'यात्री', wChoose: 'चुनें', wUnofficial: 'यह अनौपचारिक सहायक है। इसका TTD से कोई संबंध नहीं है। यह बुकिंग या भुगतान नहीं करता और Continue नहीं दबाता।',
+  },
+};
+
+export async function getLang() {
+  const { lang } = await chrome.storage.local.get('lang');
+  if (TEXT[lang]) return lang;
+  const browser = navigator.language.slice(0, 2);
+  return TEXT[browser] ? browser : 'en';
+}
+
+export function langPicker(current, onPick) {
+  const s = document.createElement('select');
+  s.className = 'lang';
+  s.setAttribute('aria-label', 'Language');
+  for (const [k, v] of Object.entries(LANGS)) s.add(new Option(v, k, false, k === current));
+  s.onchange = async () => { await chrome.storage.local.set({ lang: s.value }); onPick(s.value); };
+  return s;
+}

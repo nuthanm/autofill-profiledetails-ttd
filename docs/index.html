@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TTD Pilgrim Details Autofill (Unofficial)</title>
+<meta name="description" content="A free Chrome extension that saves your family's details once and fills the TTD pilgrim form in one click. English, Telugu and Hindi.">
+<meta property="og:title" content="TTD Pilgrim Details Autofill (Unofficial)">
+<meta property="og:description" content="Save your family once. Fill the TTD pilgrim form in one click.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nuthanm.github.io/autofill-profiledetails-ttd/">
+<meta property="og:image" content="https://nuthanm.github.io/autofill-profiledetails-ttd/img/hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7bd2c">
+<link rel="icon" href="img/icon-128.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="hero">
+  <svg class="hills" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#eba512" d="M0 150V90Q100 10 210 70 310 0 430 62 540-6 660 56 770-8 880 58 990 0 1100 64 1200 8 1300 66 1380 30 1440 70V150z"/>
+    <path fill="#1f5a3f" d="M0 150v-26Q180 70 360 112 560 60 760 108 960 66 1140 112 1300 78 1440 110v40z"/>
+  </svg>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="#top" id="top"><img src="img/icon-128.png" alt="" width="44" height="44">TTD Pilgrim Details Autofill</a>
+      <a class="opt" href="#demo">Demo</a><a class="opt" href="#how">How it works</a><a class="opt" href="#install">Install</a>
+      <a href="https://github.com/nuthanm/autofill-profiledetails-ttd">GitHub</a>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <h1>Save your family once. Fill the TTD form in one click.</h1>
+        <p class="lead">A free Chrome extension that types every pilgrim's name, age, gender and ID for you.</p>
+        <div class="actions"><a class="btn solid" href="#demo">Try it here</a><a class="btn" href="#install">Install the preview</a></div>
+        <p class="fine">Unofficial. Not affiliated with TTD.</p>
+      </div>
+      <div>
+        <div class="orbit" id="orbit" role="group" aria-label="Screens of the extension, circling a temple tower">
+          <div class="path"></div>
+          <svg class="tower" viewBox="12 4 104 114" aria-hidden="true">
+            <g fill="#7a1420"><path d="M64 7c3 4 2.500 6 2 8 3 1 4 5 1.500 7.500h-7C58 20 59 16 62 15c-.5-2-1-4 2-8z"/><path d="M46 40c0-10 8-16 18-18 10 2 18 8 18 18z"/><path d="M45 46h38l3 10H42zM38 62h52l3 11H35zM31 79h66l3 12H28zM25 97h78v12H25z"/></g>
+            <g fill="#a3222f"><rect x="42" y="40" width="44" height="6" rx="2"/><rect x="36" y="56" width="56" height="6" rx="2"/><rect x="29" y="73" width="70" height="6" rx="2"/><rect x="22" y="91" width="84" height="6" rx="2"/><rect x="16" y="109" width="96" height="7" rx="2"/></g>
+            <path d="M46 109V72c0-11 8-17 18-20 10 3 18 9 18 20v37z" fill="#f7bd2c"/>
+            <path d="M54 69v20c0 13 20 13 20 0V69" fill="none" stroke="#fff" stroke-width="6.500" stroke-linecap="round"/>
+            <path d="M64 67v22" stroke="#c81e1e" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <button class="card" data-text="Tick who is going"><img src="img/home-en.png" alt="Family list with three of four people ticked" width="800" height="1662"></button>
+          <button class="card" data-text="Add each person once"><img src="img/add.png" alt="Form for adding a person's name, age, gender and ID" width="800" height="1674"></button>
+          <button class="card" data-text="The form fills itself"><img src="img/filled-crop.png" alt="Pilgrim form with every box filled" width="800" height="1053"></button>
+          <button class="card" data-text="Use it in Telugu"><img src="img/home-te.png" alt="Family list in Telugu" width="800" height="1968"></button>
+          <button class="card" data-text="Use it in Hindi"><img src="img/home-hi.png" alt="Family list in Hindi" width="800" height="1662"></button>
+        </div>
+        <div class="orbit-bar"><p id="caption">Tick who is going</p><button class="btn" id="pause" type="button">Pause</button></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="demo"><div class="wrap">
+  <h2>Press the button and watch it fill</h2>
+  <p class="intro">This sample form is filled by the same code the extension uses. The family is made up, and nothing is sent anywhere.</p>
+  <div class="demo">
+    <form class="family" id="family">
+      <h3>Who is going?</h3>
+      <div id="people"></div>
+      <button class="btn solid" id="fill">Fill the form</button>
+      <button class="btn" id="clear" type="button">Clear the form</button>
+    </form>
+    <div id="rows"></div>
+  </div>
+</div></section>
+
+<section class="steps-band" id="how"><div class="wrap">
+  <h2>Prepare at home, fill on booking day</h2>
+  <ol class="steps">
+    <li><figure><img src="img/add.png" alt="Add a person screen" loading="lazy" width="800" height="1674"></figure><h3>1. Add your family</h3><p>Enter each person once. Mistyped Aadhaar numbers are caught now, not while you are booking.</p></li>
+    <li><figure><img src="img/home-en.png" alt="Who is going screen" loading="lazy" width="800" height="1662"></figure><h3>2. Tick who is going</h3><p>Choose up to 10 people for this trip. Your ticks are remembered for next time.</p></li>
+    <li><figure><img src="img/filled-crop.png" alt="Filled pilgrim form" loading="lazy" width="800" height="1053"></figure><h3>3. Fill, check, continue</h3><p>Open the pilgrim details page and press Fill the form. Check everything, then press Continue yourself.</p></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What you get</h2>
+  <dl class="gains">
+    <div><dt>No retyping for every booking</dt><dd>Names, ages, genders, ID types and ID numbers go in together. Email, city, state, country, PIN code and gothram are filled if the form asks.</dd></div>
+    <div><dt>Fewer mistakes</dt><dd>Each row is read back after filling. Any box that could not be filled is outlined in orange so you can see it.</dd></div>
+    <div><dt>A different group each time</dt><dd>Save parents, children and relatives once, then tick only those travelling. If the form has too few places, you are told who was left out.</dd></div>
+    <div><dt>Easy for elders to use</dt><dd>Large text, large buttons and plain words, with a practice form to try before booking day.</dd></div>
+    <div><dt>Aadhaar or passport</dt><dd>Save whichever ID each person carries.</dd></div>
+    <div><dt>Free, with nothing to sign up for</dt><dd>No account, no ads and no tracking in the extension. The code is open for anyone to read.</dd></div>
+  </dl>
+</div></section>
+
+<section class="limits"><div class="wrap cols">
+  <h2>You stay in control</h2>
+  <ul>
+    <li>It <strong>never</strong> presses Continue, books or pays.</li>
+    <li>It <strong>never</strong> solves CAPTCHAs or gets you ahead in the queue.</li>
+    <li>It touches a page <strong>only when you ask</strong> it to fill the form.</li>
+    <li>Details stay <strong>in your Chrome profile</strong>. The extension has no server.</li>
+    <li>Saved details are <strong>not encrypted</strong>, so do not use it on a shared computer.</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2>In the language your family reads</h2>
+  <p class="intro">Switch at any time from the top of the extension.</p>
+  <div class="langs">
+    <figure><figcaption>English</figcaption><img src="img/home-en.png" alt="The extension in English" loading="lazy" width="800" height="1662"></figure>
+    <figure><figcaption lang="te">తెలుగు</figcaption><img src="img/home-te.png" alt="The extension in Telugu" loading="lazy" width="800" height="1968"></figure>
+    <figure><figcaption lang="hi">हिन्दी</figcaption><img src="img/home-hi.png" alt="The extension in Hindi" loading="lazy" width="800" height="1662"></figure>
+  </div>
+</div></section>
+
+<section class="install" id="install"><div class="wrap cols">
+  <div>
+    <h2>Install the preview</h2>
+    <p class="intro">The extension is still being tested. Once that is done, it will be free on the Chrome Web Store. Until then, you can add it by hand on a computer.</p>
+    <div class="actions"><a class="btn solid" href="download/ttd-pilgrim-details-autofill.zip" download>Download the zip</a></div>
+  </div>
+  <ol>
+    <li>Unzip the download into a folder you will keep, such as Documents.</li>
+    <li>In Chrome, open <code>chrome://extensions</code>.</li>
+    <li>Turn on <b>Developer mode</b> at the top right.</li>
+    <li>Click <b>Load unpacked</b> and choose the folder.</li>
+    <li>A welcome page opens with a practice form. Try it there first.</li>
+  </ol>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>An independent, unofficial helper. Not affiliated with or endorsed by Tirumala Tirupati Devasthanams.</p>
+  <p><a href="https://github.com/nuthanm/autofill-profiledetails-ttd">Source code</a> · <a href="https://github.com/nuthanm/autofill-profiledetails-ttd/issues">Report a problem</a></p>
+</div></footer>
+<script src="fill.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>
