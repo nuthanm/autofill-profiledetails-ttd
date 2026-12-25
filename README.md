@@ -11,13 +11,13 @@ Your details stay in your browser, and you always press Continue yourself.
 
 [![CI](https://github.com/nuthanm/autofill-profiledetails-ttd/actions/workflows/ci.yml/badge.svg)](https://github.com/nuthanm/autofill-profiledetails-ttd/actions/workflows/ci.yml)
 [![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)](manifest.json)
-[![Status: preview](https://img.shields.io/badge/status-preview-f5b921)](#-roadmap)
+[![Chrome Web Store: available](https://img.shields.io/badge/Chrome%20Web%20Store-available-f5b921)](https://chromewebstore.google.com/detail/ttd-pilgrim-details-autof/cheifeehgfiopdhmcolicdnhldnhcjof)
 [![Data: local only](https://img.shields.io/badge/data-local%20only-success)](PRIVACY.md)
 [![Languages: English, Telugu, Hindi](https://img.shields.io/badge/languages-English%20%C2%B7%20Telugu%20%C2%B7%20Hindi-8c1529)](i18n.js)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-[**Website**](https://nuthanm.github.io/autofill-profiledetails-ttd/) ·
-[**Install**](#-quick-start) ·
+[**Website**](https://nuthanm.github.io/autofill-profiledetails-ttd/docs/) ·
+[**Install from the Chrome Web Store**](https://chromewebstore.google.com/detail/ttd-pilgrim-details-autof/cheifeehgfiopdhmcolicdnhldnhcjof) ·
 [**How it works**](#-how-it-works) ·
 [**Privacy**](PRIVACY.md) ·
 [**Development**](#-development) ·
@@ -30,7 +30,7 @@ Your details stay in your browser, and you always press Continue yourself.
 ---
 
 <p align="center">
-  <a href="https://nuthanm.github.io/autofill-profiledetails-ttd/"><img src="docs/img/hero.png" alt="The extension's family list, beside a filled pilgrim form" width="100%"></a>
+  <a href="https://nuthanm.github.io/autofill-profiledetails-ttd/docs/"><img src="docs/img/hero.png" alt="The extension's family list, beside a filled pilgrim form" width="100%"></a>
 </p>
 
 ## Why this extension?
@@ -80,8 +80,8 @@ Booking slots are limited, and the pilgrim details page asks for the same inform
 
 | Channel | Steps |
 |---|---|
-| **Chrome Web Store** | Planned once testing is complete. It will be free. |
-| **Preview** (Chrome 111 or later, on a computer) | 1. [Download the zip](https://github.com/nuthanm/autofill-profiledetails-ttd/raw/main/docs/download/ttd-pilgrim-details-autofill.zip) and unzip it into a folder you will keep<br>2. Open `chrome://extensions` and turn on **Developer mode**<br>3. Click **Load unpacked** and select the folder<br>4. Pin **TTD Pilgrim Details Autofill** from the puzzle-piece menu |
+| **Chrome Web Store** (recommended) | Open the [extension page](https://chromewebstore.google.com/detail/ttd-pilgrim-details-autof/cheifeehgfiopdhmcolicdnhldnhcjof) and click **Add to Chrome**. It is free. |
+| **By hand** (Chrome 111 or later, on a computer) | 1. [Download the zip](https://github.com/nuthanm/autofill-profiledetails-ttd/raw/main/docs/download/ttd-pilgrim-details-autofill.zip) and unzip it into a folder you will keep<br>2. Open `chrome://extensions` and turn on **Developer mode**<br>3. Click **Load unpacked** and select the folder<br>4. Pin **TTD Pilgrim Details Autofill** from the puzzle-piece menu |
 
 ### First use
 
@@ -89,7 +89,7 @@ Booking slots are limited, and the pilgrim details page asks for the same inform
 2. Click the extension icon and **add each person** exactly as on their ID card.
 3. Return to the practice page and press **Fill the form**.
 
-> **Tip:** Keep the folder where it is. If you move or delete it, the extension stops working.
+> **Tip:** If you installed by hand, keep the folder where it is. If you move or delete it, the extension stops working.
 
 ## 📖 How it works
 
@@ -187,7 +187,7 @@ autofill-profiledetails-ttd/
 ├── style.css                ← extension styles
 ├── icons/
 ├── docs/                    ← website and downloadable zip
-├── index.html               ← sends visitors to docs/
+├── index.html               ← sends visitors to the Chrome Web Store
 ├── tests/                   ← automated tests, run in real Chrome
 ├── tools/build.py           ← builds the zip, syncs shared files
 └── .github/workflows/ci.yml ← runs the tests on GitHub
@@ -200,7 +200,7 @@ autofill-profiledetails-ttd/
 - [x] Practice form and live website demo
 - [x] Automated tests in real Chrome
 - [ ] Testing on the live TTD booking pages
-- [ ] Free release on the Chrome Web Store
+- [x] Free release on the Chrome Web Store
 
 ## 🤝 Contributing
 
@@ -218,7 +218,7 @@ Issues and pull requests are welcome.
 
 | Document | Purpose |
 |---|---|
-| [Website](https://nuthanm.github.io/autofill-profiledetails-ttd/) | Overview and live demo |
+| [Website](https://nuthanm.github.io/autofill-profiledetails-ttd/docs/) | Overview and live demo |
 | [PRIVACY.md](PRIVACY.md) | What is saved, where it is kept and how to delete it |
 | [CHANGELOG.md](CHANGELOG.md) | Release notes |
 | [LICENSE](LICENSE) | MIT License |
